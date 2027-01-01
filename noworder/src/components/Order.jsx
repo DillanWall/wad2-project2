@@ -6,6 +6,8 @@ import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
+import DeleteIcon from '@mui/icons-material/Delete';
+import SoupKitchenIcon from '@mui/icons-material/SoupKitchen'
 
 const Order = (props) => {
 
@@ -90,6 +92,7 @@ const Order = (props) => {
                         color="success"
                         onClick={props.markDone}
                     >
+                        <SoupKitchenIcon></SoupKitchenIcon>
                         Done
                     </Button>
 
@@ -99,6 +102,7 @@ const Order = (props) => {
                         color="error"
                         onClick={props.deleteOrder}
                     >
+                        <DeleteIcon></DeleteIcon>
                         Delete
                     </Button>
                 </CardActions>
