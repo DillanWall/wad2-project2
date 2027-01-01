@@ -1,30 +1,77 @@
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+
 const AddOrderForm = (props) => {
 
     return (
-        <div>
-            <form onSubmit={props.submit}>
-                <label>
-                    Dish:
-                    <input type="text" name="dish" required onChange={(event) => props.change(event)} />
-                </label>
-                <br />
-                <label>
-                    Table Number:
-                    <input type="number" name="table" required onChange={(event) => props.change(event)} />
-                </label>
-                <br />
-                <label>
-                    Customer:
-                    <input type="text" name="customer" required onChange={(event) => props.change(event)} />
-                </label>
-                <br />
-                <label>
-                    Notes:
-                    <input type="text" name="notes" onChange={(event) => props.change(event)} />
-                </label>
-                <input type="submit" value="Submit" />
-            </form>
-        </div>
+        <Box
+            component="form"
+            sx={{
+                '& .MuiOutlinedInput-root': { m: 1, width: '30ch' },
+            }}
+            onSubmit={props.submit}
+        >
+            <div>
+                <TextField
+                    required
+                    id="outlined-required"
+                    name="dish"
+                    label="Dish"
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    onChange={(event) => props.change(event)}
+                />
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    name="table"
+                    label="Table Number"
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    type="number"
+                    onChange={(event) => props.change(event)}
+                />
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    id="outlined-required"
+                    name="customer"
+                    label="Customer"
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    onChange={(event) => props.change(event)}
+                />
+            </div>
+
+            <div>
+                <TextField
+                    name="notes"
+                    id="outlined-multiline-static"
+                    label="Notes"
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    multiline
+                    rows={4}
+                    onChange={(event) => props.change(event)}
+                />
+            </div>
+
+            <div>
+                <Button
+                    type="submit"
+                    variant="contained"
+                    color="success"
+                    sx={{
+                        m: 1,
+                        p: 1,
+                        width: '95%'
+                    }}
+                >
+                    Add Order
+                </Button>
+            </div>
+        </Box>
     )
 };
 
