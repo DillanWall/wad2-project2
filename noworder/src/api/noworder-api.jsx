@@ -1,8 +1,12 @@
 export const getOrders = async () => {
-    const res = await fetch(
-        `http://localhost:8080/api/orders`
+    const response = await fetch(
+        `http://localhost:8080/api/orders`, {
+        headers: {
+            'Authorization': window.localStorage.getItem('token')
+        }
+    }
     )
-    return res.json();
+    return response.json();
 };
 
 export const addOrder = async (data) => {
@@ -12,6 +16,7 @@ export const addOrder = async (data) => {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
             },
             body: JSON.stringify(data)
         }
@@ -23,7 +28,10 @@ export const deleteOrder = async (id) => {
     const res = fetch(
         `http://localhost:8080/api/orders/${id}`,
         {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
         }
     )
     return res;
@@ -36,9 +44,32 @@ export const updateOrder = async (data) => {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
             },
             body: JSON.stringify(data)
         }
     )
     return res.json();
+};
+
+export const login = async (username, password) => {
+    const response = await fetch('http://localhost:8080/api/users', {
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        method: 'post',
+        body: JSON.stringify({ username: username, password: password })
+    });
+    return response.json();
+};
+
+export const signup = async (username, password) => {
+    const response = await fetch('http://localhost:8080/api/users?action=register', {
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        method: 'post',
+        body: JSON.stringify({ username: username, password: password })
+    });
+    return response.json();
 };
