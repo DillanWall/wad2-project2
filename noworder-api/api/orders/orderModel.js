@@ -7,7 +7,11 @@ const OrderSchema = new Schema({
     table: { type: Number, required: true },
     customer: { type: String, required: true },
     notes: String,
-    done: Boolean
+    done: Boolean,
+    userId: {
+        type: Schema.Types.ObjectId,
+        ref: 'User'
+    },
 },
     {
         timestamps: {

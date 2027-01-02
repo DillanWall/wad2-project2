@@ -5,10 +5,16 @@ import asyncHandler from 'express-async-handler';
 const router = express.Router(); // eslint-disable-line
 
 // Get all orders
-router.get('/', asyncHandler(async (req, res) => {
-    const orders = await Order.find();
+router.get('/', async (req, res) => {
+    const orders = await Order.find().populate('userId', 'username');
     res.status(200).json(orders);
-}));
+});
+
+// Get a user's tasks
+router.get('/user/:uid', async (req, res) => {
+    const orders = await Order.find({ userId: `${req.params.uid}` });
+    res.status(200).json(orders);
+});
 
 // create an order
 router.post('/', async (req, res) => {

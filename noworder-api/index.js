@@ -4,6 +4,7 @@ import ordersRouter from './api/orders';
 import './db';
 import cors from 'cors';
 import usersRouter from './api/users';
+import authenticate from './authenticate';
 
 dotenv.config();
 
@@ -24,7 +25,7 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use('/api/orders', ordersRouter)
+app.use('/api/orders', authenticate, ordersRouter)
 
 app.use('/api/users', usersRouter);
 
