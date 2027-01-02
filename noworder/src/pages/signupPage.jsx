@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { Navigate } from "react-router";
 import { AuthContext } from "../contexts/authContext";
-import { Container, Typography, TextField, Button, Stack } from "@mui/material";
+import { Container, Typography, TextField, Button, Stack, List, ListItem } from "@mui/material";
 
 const SignUpPage = () => {
     const context = useContext(AuthContext);
@@ -39,8 +39,12 @@ const SignUpPage = () => {
                 <Typography sx={{ fontFamily: "cursive" }}>
                     You must register a username and password to log in.
                     Usernames must be unique and passwords must contain a
-                    minimum of 8 characters (with at least one uppercase
-                    letter, one lowercase letter, one number, and one symbol).
+                    minimum of 8 characters. It must also include:
+                    <List>
+                        <ListItem>- One uppercase letter</ListItem>
+                        <ListItem>- One symbol</ListItem>
+                        <ListItem>- One number</ListItem>
+                    </List>
                 </Typography>
 
                 <TextField
