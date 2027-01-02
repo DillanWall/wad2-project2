@@ -1,6 +1,7 @@
 import './App.css';
 import Order from './components/Order';
-import { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { getOrders, addOrder, deleteOrder, updateOrder } from "./api/noworder-api";
 import AddOrderForm from './components/Form';
 import { v4 as uuidv4 } from 'uuid';
 import Typography from '@mui/material/Typography';
@@ -8,13 +9,20 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 
 function App() {
-  const [orderState, setOrderState] = useState({
-    orders: [
-      { id: 1, dish: "Spaghetti", customer: "Bob", table: 5, notes: "Regular", done: false },
-      { id: 2, dish: "Lasagne", customer: "Alice", table: 4, notes: "Vegan", done: false },
-      { id: 3, dish: "Pancakes", customer: "Jeff", table: 8, notes: "Only Strawberries", done: false },
-    ]
-  });
+  const [orderState, setOrderState] = useState({ orders: [] });
+
+  useEffect(() => {
+    getOrders().then(orders => {
+      setOrderState({ orders: orders });
+    });
+  }, []);
+  // const [orderState, setOrderState] = useState({
+  //   orders: [
+  //     { id: 1, dish: "Spaghetti", customer: "Bob", table: 5, notes: "Regular", done: false },
+  //     { id: 2, dish: "Lasagne", customer: "Alice", table: 4, notes: "Vegan", done: false },
+  //     { id: 3, dish: "Pancakes", customer: "Jeff", table: 8, notes: "Only Strawberries", done: false },
+  //   ]
+  // });
 
   const [formState, setFormState] = useState({
     dish: "",
@@ -26,13 +34,15 @@ function App() {
   const doneHandler = (orderIndex) => {
     const orders = [...orderState.orders];
     orders[orderIndex].done = !orders[orderIndex].done;
+    updateOrder(orders[orderIndex]);
     setOrderState({ orders });
-    console.log(`${orderIndex} ${orders[orderIndex].done}`);
   }
 
   const deleteHandler = (orderIndex) => {
     const orders = [...orderState.orders];
+    const id = orders[orderIndex]._id;
     orders.splice(orderIndex, 1);
+    deleteOrder(id);
     setOrderState({ orders });
   }
 
@@ -58,15 +68,14 @@ function App() {
     setFormState(form);
   }
 
-  const formSubmitHandler = (event) => {
+  const formSubmitHandler = async (event) => {
     event.preventDefault();
 
-    const orders = [...orderState.orders];
+    const orders = orderState.orders ? [...orderState.orders] : [];
     const form = { ...formState };
 
-    form.id = uuidv4();
-
-    orders.push(form);
+    const newOrder = await addOrder(form);
+    orders.push(newOrder);
     setOrderState({ orders });
   }
 
@@ -109,7 +118,7 @@ function App() {
             customer={order.customer}
             table={order.table}
             notes={order.notes}
-            key={order.id}
+            key={order._id}
             done={order.done}
             markDone={() => doneHandler(index)}
             deleteOrder={() => deleteHandler(index)}

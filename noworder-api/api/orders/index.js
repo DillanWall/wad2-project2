@@ -1,62 +1,44 @@
 import express from 'express';
-import { ordersData } from './ordersData';
-import { v4 as uuidv4 } from 'uuid';
+import Order from './orderModel';
+import asyncHandler from 'express-async-handler';
 
-const router = express.Router();
+const router = express.Router(); // eslint-disable-line
 
 // Get all orders
-router.get('/', (req, res) => {
-    res.json(ordersData);
+router.get('/', asyncHandler(async (req, res) => {
+    const orders = await Order.find();
+    res.status(200).json(orders);
+}));
+
+// create an order
+router.post('/', async (req, res) => {
+    const order = await Order(req.body).save();
+    res.status(201).json(order);
 });
 
-// Get order details
-router.get('/:id', (req, res) => {
-    const { id } = req.params
-    const order = ordersData.orders.find(order => order.id === id);
-    if (!order) {
-        return res.status(404).json({ status: 404, message: 'Order not found' });
+// Update order
+router.put('/:id', async (req, res) => {
+    if (req.body._id) delete req.body._id;
+    const result = await Order.updateOne({
+        _id: req.params.id,
+    }, req.body);
+    if (result.matchedCount) {
+        res.status(200).json({ code: 200, msg: 'Order Updated Successfully' });
+    } else {
+        res.status(404).json({ code: 404, msg: 'Unable to find Order' });
     }
-    return res.status(200).json(order);
 });
 
-//Add an order
-router.post('/', (req, res) => {
-    const { dish, table, customer, notes, done } = req.body;
-    const newOrder = {
-        id: uuidv4(),
-        dish,
-        table,
-        customer,
-        notes,
-        done
-    };
-    ordersData.orders.push(newOrder);
-    res.status(201).json(newOrder);
-    ordersData.total_results++;
-});
-
-//Update an existing order
-router.put('/:id', (req, res) => {
-    const { id } = req.params;
-    const orderIndex = ordersData.orders.findIndex(order => order.id === id);
-    if (orderIndex === -1) {
-        return res.status(404).json({ status: 404, message: 'Order not found' });
+// Delete order
+router.delete('/:id', async (req, res) => {
+    const result = await Order.deleteOne({
+        _id: req.params.id,
+    });
+    if (result.deletedCount) {
+        res.status(204).json();
+    } else {
+        res.status(404).json({ code: 404, msg: 'Unable to find Order' });
     }
-    const updatedOrder = { ...ordersData.orders[orderIndex], ...req.body, id: id };
-    ordersData.orders[orderIndex] = updatedOrder;
-    res.json(updatedOrder);
-});
-
-//Delete an order
-router.delete('/:id', (req, res) => {
-    const { id } = req.params;
-    const orderIndex = ordersData.orders.findIndex(order => order.id === id);
-
-    if (orderIndex === -1) return res.status(404).json({ status: 404, message: 'Order not found' });
-
-    ordersData.orders.splice(orderIndex, 1);
-    res.status(204).send();
-    ordersData.total_results--;
 });
 
 export default router;
