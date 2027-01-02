@@ -10,7 +10,7 @@ const Header = () => {
     return (
         <AppBar position="static" elevation={0} sx={{ bgcolor: "#8c5555", mb: '1em' }}>
             <Toolbar sx={{ justifyContent: "space-between" }}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 3, fontFamily: "cursive", alignItems: "center" }}>
                     <Typography
                         variant="h5"
                         component={Link}
@@ -20,7 +20,7 @@ const Header = () => {
                         NowOrder
                     </Typography>
 
-                    <Box component="nav" sx={{ display: "flex", gap: 3 }}>
+                    <Box component="nav" sx={{ display: "flex", gap: 3, fontFamily: "cursive", alignItems: "center" }}>
                         {context.isAuthenticated ? (
                             <>
                                 <Button color="inherit" component={Link} to="/orders" sx={{ fontFamily: "monospace" }}>
@@ -29,6 +29,7 @@ const Header = () => {
                                 <Button color="inherit" component={Link} to="/profile" sx={{ fontFamily: "monospace" }}>
                                     Profile
                                 </Button>
+                                For keeping track of the dishes!
                             </>
                         ) : (
                             <>
@@ -38,6 +39,7 @@ const Header = () => {
                                 <Button color="inherit" component={Link} to="/signup" sx={{ fontFamily: "monospace" }}>
                                     Sign up
                                 </Button>
+                                For keeping track of the dishes!
                             </>
                         )}
                     </Box>

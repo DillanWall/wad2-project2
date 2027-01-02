@@ -40,12 +40,13 @@ const SignUpPage = () => {
                     You must register a username and password to log in.
                     Usernames must be unique and passwords must contain a
                     minimum of 8 characters. It must also include:
-                    <List>
-                        <ListItem>- One uppercase letter</ListItem>
-                        <ListItem>- One symbol</ListItem>
-                        <ListItem>- One number</ListItem>
-                    </List>
                 </Typography>
+                <List sx={{ fontFamily: "cursive" }}>
+                    <ListItem>- One uppercase letter</ListItem>
+                    <ListItem>- One symbol</ListItem>
+                    <ListItem>- One number</ListItem>
+                </List>
+
 
                 <TextField
                     label="User name"
