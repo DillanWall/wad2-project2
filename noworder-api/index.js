@@ -3,6 +3,7 @@ import express from 'express';
 import ordersRouter from './api/orders';
 import './db';
 import cors from 'cors';
+import usersRouter from './api/users';
 
 dotenv.config();
 
@@ -24,6 +25,8 @@ app.use(express.static('public'));
 app.use(express.json());
 
 app.use('/api/orders', ordersRouter)
+
+app.use('/api/users', usersRouter);
 
 app.use(errHandler);
 
